@@ -12,6 +12,7 @@ For mixed audiences, separate or label the sections and apply the human-facing c
 
 - Use short, descriptive headings so readers can find the task or feature they need.
 - Present features and explanations as concise bullet points, with one main point per bullet.
+- Prefer natural, complete sentences over the fewest words. A slightly longer sentence can be clearer or easier to read without becoming verbose. Keep necessary articles, connective words, and context; do not make prose clipped or telegraphic merely to shorten it.
 - Use numbered steps when order matters, with one action per step.
 - Use tables for comparisons or mappings that are easier to scan side by side.
 - Start a feature bullet with its user-visible purpose or benefit. Put implementation details in maintainer material.

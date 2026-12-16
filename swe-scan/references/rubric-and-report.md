@@ -16,6 +16,8 @@ Confirm or ask the user to delegate a proposal for:
 
 Keep the audience distinction explicit in the rubric. Human-facing constraints on brevity, verbosity, reading level, sentence length, bullets, and visual style do not apply to AI-facing documentation. Assess AI-facing material against its consumer's operational needs and any actual format or schema constraints. Do not deduct points merely because complete agent instructions would be too long for a human-facing guide.
 
+For human-facing documentation, assess clarity and natural readability rather than minimum word count. Necessary articles, connective words, and context can make a slightly longer sentence better. Do not award concision points for clipped or telegraphic wording; distinguish useful detail from unnecessary verbosity.
+
 For each criterion, settle the meaning of scores on the 1-10 scale, including the target score if this is a goal. Ask about numeric precision, hard caps, allowed exceptions, verification needed, and treatment of inaccessible evidence. Anchored ranges with a clear way to choose within a range are sufficient; a separate essay for every integer is unnecessary. If an aggregate score is wanted, agree weights and calculation; do not substitute an average for five separate goal targets.
 
 Keep requirements and the rubric fixed during comparable assessments. If the user changes either, record the change and re-establish the baseline. Never improve a score by deleting required features, hiding defects, excluding difficult files, weakening tests, or changing what the criterion means.

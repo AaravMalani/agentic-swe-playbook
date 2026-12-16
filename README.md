@@ -6,10 +6,11 @@
   <a href="#features">Features</a> &nbsp;·&nbsp;
   <a href="#installation">Installation</a> &nbsp;·&nbsp;
   <a href="#examples">Examples</a> &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md">Contributing</a> &nbsp;·&nbsp;
   <a href="LICENSE">MIT License</a>
 </p>
 
-- Three [Agent Skills](https://agentskills.io/specification) guide software changes, code reviews, and repeated improvements.
+- Three [Agent Skills](https://agentskills.io/specification) help an agent plan software changes, review code, and improve existing code.
 - The skills work across languages and project layouts. A project does not need version control.
 - The agent uses the tools its host supplies. You can also supply the skill files directly.
 
@@ -21,7 +22,7 @@
 - **Standards before edits.** You choose the coding standard and the process for design decisions. These can live outside the code project.
 - **Help with missing agreements.** The agent can inspect files and draft an agreement. Code edits wait until you accept the standard and decision process.
 - **Design feedback.** The agent explains design problems and proposes alternatives. If you accept a tradeoff, it records a scoped exception and proceeds.
-- **Documents for each audience.** Human-facing documents use skimmable lists. AI-facing instructions can contain the detail their consumer needs.
+- **Documents for each audience.** Human-facing documents use skimmable lists and natural sentences. AI-facing instructions retain the detail their consumer needs.
 
 ### [`swe-scan`](swe-scan/SKILL.md) — Review the scope you choose
 
@@ -43,9 +44,9 @@
 
 - **Your targets.** You set the target for each criterion and agree on the full rubric. There is no default target.
 - **Ten iterations by default.** Each iteration contains one batch of edits, verification, and reassessment. The baseline scan does not count.
-- **Honest limits.** Failed or reverted batches count. The agent stops early when all targets are met, or stops edits at the iteration limit.
+- **Honest limits.** A batch still counts as an iteration if it fails or its changes are reverted. The agent stops early when all targets are met. It stops further edits when it reaches the iteration limit.
 - **Tools your host supports.** The agent uses native goal tools when available. Otherwise, it uses a bounded loop and a persistent progress record.
-- **Progress across sessions.** Interrupted work keeps its iteration count. Continuation and background work need support from your host.
+- **Progress across sessions.** The progress record preserves the iteration count when a session is interrupted. Your host must support session continuation or background execution for those features to work.
 - **Your choice of agent.** The current agent edits and assesses by default. You can choose another available agent or harness.
 - **Your approval still applies.** A goal does not grant permission to commit, push, publish, merge, or expand the scope.
 
@@ -60,7 +61,7 @@
 npx skills add AaravMalani/agentic-swe-playbook --skill swe swe-scan swe-goal
 ```
 
-3. Select the agents when the CLI prompts you.
+3. Choose the agents you want to use when the CLI prompts you.
 
 - The CLI installs into the current project by default.
 - To make the skills available across projects, add `-g`.
@@ -70,7 +71,7 @@ npx skills add AaravMalani/agentic-swe-playbook --skill swe swe-scan swe-goal
 
 ### List available skills
 
-- This command lists the skills. It does not install them.
+- This command lists the available skills. It does not install them.
 
 ```sh
 npx skills add AaravMalani/agentic-swe-playbook --list
@@ -79,7 +80,7 @@ npx skills add AaravMalani/agentic-swe-playbook --list
 <details>
 <summary><strong>Manual installation and agent locations</strong></summary>
 
-1. Download the repository, or run this command.
+1. Download a copy of the repository, or clone it with this command:
 
 ```sh
 git clone https://github.com/AaravMalani/agentic-swe-playbook.git
@@ -157,38 +158,9 @@ Agree the scope, rubric, and required evidence with me first.
 - At the iteration limit, the agent reports unmet targets and work it cannot assess.
 - A native goal can remain active when the iteration limit is reached. The agent does not report an incomplete objective as complete.
 
-## For maintainers
+## Contributing
 
-- Edit the skill folders in this repository.
-- Keep relative links intact.
-- Use portable `name` and `description` frontmatter.
-- Keep vendor-specific metadata optional.
-- Put consumer setup and usage here. Put agent instructions in the skill files and their references.
-- To assess packaging, use the [Agent Skills specification](https://agentskills.io/specification) and its [reference validator](https://github.com/agentskills/agentskills/tree/main/skills-ref).
-
-With the reference validator installed, run:
-
-```sh
-skills-ref validate ./swe
-skills-ref validate ./swe-scan
-skills-ref validate ./swe-goal
-```
-
-- Test links and workflow scenarios with and without native goal tools.
-- Record the host and version before claiming tested support.
-- Packaging tests alone do not establish agent behavior or compatibility.
-
-<details>
-<summary><strong>Writing notes</strong></summary>
-
-- This README uses STE writing guidance and software terminology. The skills do not depend on STE or its tools.
-- Technical terms retain their software meanings. Examples include *agent*, *skill*, *rubric*, *harness*, *iteration*, and *native goal*.
-- A **rubric** defines how the agent assigns scores. A **harness** supplies tools and controls execution.
-- The README rewrite preserves commands, identifiers, URLs, and the MIT license.
-- Vocabulary was checked against known rulings and high-risk patterns only, not against the official ASD-STE100 Part 2 dictionary. Full compliance requires verification against the official standard.
-- Final approval rests with the human writer.
-
-</details>
+- See [CONTRIBUTING.md](CONTRIBUTING.md) for maintenance, validation, and documentation guidance.
 
 ## License
 
