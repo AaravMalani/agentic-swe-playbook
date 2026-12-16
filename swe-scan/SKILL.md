@@ -31,7 +31,7 @@ Apply all five criteria with higher meaning better:
 2. **Code verbosity:** unnecessary repetition, ceremony, indirection, and complexity. Reward concise understandable code; do not penalize useful checks, explicit contracts, tests, or descriptive names for being longer.
 3. **Usability:** friction and minor failures in the agreed user or developer workflows, including error handling and recovery where relevant.
 4. **Functionality:** delivery of agreed capabilities and acceptance criteria. Do not invent features to justify deductions or fixes.
-5. **Documentation:** accurate, sufficient, concise information for the right audiences, valid markup, documented public contracts, and discoverable decision records.
+5. **Documentation:** accurate, sufficient information for the intended consumer, valid markup, documented public contracts, and discoverable decision records. Assess human-facing text for concision and skimmability. AI-facing documentation is exempt from human-facing style and verbosity constraints; assess its accuracy, complete operating context, and the consuming agent's format or schema needs instead.
 
 Keep the user-agreed boundaries between criteria; explain a shared defect's impact rather than silently counting it several times. Label unverified behavior and distinguish direct evidence from inference.
 

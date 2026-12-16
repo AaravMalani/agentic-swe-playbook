@@ -1,60 +1,96 @@
 <h1 align="center">Agentic SWE Playbook</h1>
 
-<p align="center">
-  Ask better questions. Agree on standards. Build with evidence.
-</p>
+<p align="center">Ask first. Agree on standards. Build with evidence.</p>
 
 <p align="center">
+  <a href="#features">Features</a> &nbsp;·&nbsp;
   <a href="#installation">Installation</a> &nbsp;·&nbsp;
-  <a href="#usage">Usage</a> &nbsp;·&nbsp;
+  <a href="#examples">Examples</a> &nbsp;·&nbsp;
   <a href="LICENSE">MIT License</a>
 </p>
 
-Three portable [Agent Skills](https://agentskills.io/specification) for software engineering: implement against agreed standards, review a defined scope, or improve it through a bounded goal. They work across languages and project layouts, with or without version control.
+- Three [Agent Skills](https://agentskills.io/specification) guide software changes, code reviews, and repeated improvements.
+- The skills work across languages and project layouts. A project does not need version control.
+- The agent uses the tools its host supplies. You can also supply the skill files directly.
 
-The core workflows are Markdown instructions. They use the host agent's available tools and can also be loaded manually. Native goal mode is optional.
+## Features
 
-## The skills
+### [`swe`](swe/SKILL.md) — Build against an agreement
 
-| Skill | Use it to |
+- **Requirements first.** The agent asks questions until the task is clear. It reuses previous answers and respects choices you delegate.
+- **Standards before edits.** You choose the coding standard and the process for design decisions. These can live outside the code project.
+- **Help with missing agreements.** The agent can inspect files and draft an agreement. Code edits wait until you accept the standard and decision process.
+- **Design feedback.** The agent explains design problems and proposes alternatives. If you accept a tradeoff, it records a scoped exception and proceeds.
+- **Documents for each audience.** Human-facing documents use skimmable lists. AI-facing instructions can contain the detail their consumer needs.
+
+### [`swe-scan`](swe-scan/SKILL.md) — Review the scope you choose
+
+- **Your scope.** You select a project, folder, branch, revision, or set of uncommitted changes.
+- **Your rubric.** You agree on the score rules and expected behavior before each scan. The agent does not invent missing features.
+- **Five scores.** Each score uses a scale from **1 to 10**. A higher score means a better result under your rubric.
+- **Evidence with findings.** The report identifies source locations, test results, and work that the agent cannot assess.
+- **Review before fixes.** A scan does not change the code. You must expand the task before the agent makes fixes.
+
+| Criterion | What the scan assesses |
 | --- | --- |
-| [`swe`](swe/SKILL.md) | Clarify requirements, challenge harmful tradeoffs, and implement with consistent standards and useful documentation. |
-| [`swe-scan`](swe-scan/SKILL.md) | Review a project, folder, branch, or set of changes against a rubric you agree on. |
-| [`swe-goal`](swe-goal/SKILL.md) | Improve toward your targets using native goals or a bounded loop, with up to **10 iterations** by default. |
+| Code quality | Readability, structure, cohesion, coupling, and standards |
+| Code verbosity | Repetition and complexity that do not help the reader |
+| Usability | Friction and bugs in the workflows you agree to assess |
+| Functionality | Delivery of the requirements you agree on |
+| Documentation | Accuracy and completeness; concise, skimmable text for human readers |
 
-Install all three together: the scan and goal workflows share guidance from `swe`.
+### [`swe-goal`](swe-goal/SKILL.md) — Improve within a limit
+
+- **Your targets.** You set the target for each criterion and agree on the full rubric. There is no default target.
+- **Ten iterations by default.** Each iteration contains one batch of edits, verification, and reassessment. The baseline scan does not count.
+- **Honest limits.** Failed or reverted batches count. The agent stops early when all targets are met, or stops edits at the iteration limit.
+- **Tools your host supports.** The agent uses native goal tools when available. Otherwise, it uses a bounded loop and a persistent progress record.
+- **Progress across sessions.** Interrupted work keeps its iteration count. Continuation and background work need support from your host.
+- **Your choice of agent.** The current agent edits and assesses by default. You can choose another available agent or harness.
+- **Your approval still applies.** A goal does not grant permission to commit, push, publish, merge, or expand the scope.
 
 ## Installation
 
-### Install with `npx skills`
+### With `npx skills`
 
-With Node.js and npm installed, use the [Skills CLI](https://github.com/vercel-labs/skills):
+1. If Node.js or npm is unavailable, install the missing software.
+2. From your project directory, run the [Skills CLI](https://github.com/vercel-labs/skills) command below.
 
 ```sh
 npx skills add AaravMalani/agentic-swe-playbook --skill swe swe-scan swe-goal
 ```
 
-The CLI prompts you to choose agents and installs into the current project by default. Add `-g` for a user-wide installation, or `--agent claude-code` (for example) to select an agent explicitly. Keep all three skills installed together.
+3. Select the agents when the CLI prompts you.
 
-Preview the available skills without installing them:
+- The CLI installs into the current project by default.
+- To make the skills available across projects, add `-g`.
+- To select an agent explicitly, add its identifier. For example, use `--agent claude-code`.
+- Keep all three skills together. The scan and goal skills use guidance from `swe`.
+- From a local clone, replace `AaravMalani/agentic-swe-playbook` with `.`.
+
+### List available skills
+
+- This command lists the skills. It does not install them.
 
 ```sh
 npx skills add AaravMalani/agentic-swe-playbook --list
 ```
 
-From a local clone, replace `AaravMalani/agentic-swe-playbook` with `.`. If you prefer to copy the files yourself, use the locations below.
+<details>
+<summary><strong>Manual installation and agent locations</strong></summary>
 
-### Manual installation
-
-Download this repository, or clone it:
+1. Download the repository, or run this command.
 
 ```sh
 git clone https://github.com/AaravMalani/agentic-swe-playbook.git
 ```
 
-Copy the complete `swe`, `swe-scan`, and `swe-goal` folders into a supported skills directory, keeping them side by side. Include their supporting files. Back up existing copies before replacing them.
+2. Before you replace existing skills, make a backup.
+3. Copy the complete `swe`, `swe-scan`, and `swe-goal` folders into a supported directory below.
+4. Keep the folders side by side, with their supporting files.
+5. If your host does not discover them automatically, reload its skills or start a new session.
 
-| Agent | In a project | For your user account | Setup guide |
+| Agent | Project directory | User directory | Setup guide |
 | --- | --- | --- | --- |
 | Codex | `.agents/skills/` | `~/.agents/skills/` | [Documentation](https://developers.openai.com/codex/skills/) |
 | Claude Code | `.claude/skills/` | `~/.claude/skills/` | [Documentation](https://code.claude.com/docs/en/skills) |
@@ -63,73 +99,53 @@ Copy the complete `swe`, `swe-scan`, and `swe-goal` folders into a supported ski
 | OpenCode | `.opencode/skills/` | `~/.config/opencode/skills/` | [Documentation](https://opencode.ai/docs/skills/) |
 | GitHub Copilot | `.github/skills/` | `~/.copilot/skills/` | [Documentation](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) |
 
-These are documented discovery locations, not a claim that this bundle has been tested in every agent. Support can vary by version, host, and organization settings; use the linked guide for your setup. Several hosts also support `.agents/skills/` as a shared location. On Windows, `~` means your user home, such as `%USERPROFILE%`.
+- The guides document these paths. This bundle has not been tested live in every agent.
+- Support can differ by version, host, and organization settings.
+- Codex, Gemini CLI, and OpenCode also read `.agents/skills/`.
+- Before you choose a shared directory, read your host's setup guide.
+- On Windows, `~` means your user home, such as `%USERPROFILE%`.
+- The `agents/openai.yaml` files supply optional Codex interface metadata. Other hosts can ignore or omit them.
 
-For example, a shared project installation can look like this:
-
-```text
-.agents/skills/
-├── swe/
-│   ├── SKILL.md
-│   ├── agents/
-│   └── references/
-├── swe-scan/
-│   ├── SKILL.md
-│   ├── agents/
-│   └── references/
-└── swe-goal/
-    ├── SKILL.md
-    └── agents/
-```
-
-The `agents/openai.yaml` files are optional Codex interface metadata. Other hosts can ignore or omit them; the workflows do not depend on them. Reload the skill list or start a fresh session if your host does not discover the new folders automatically.
+</details>
 
 ### Without a skill loader
 
-Keep the bundle in an accessible folder and ask your agent to read the relevant `SKILL.md` and the supporting files it references. Supply those files as attachments if the agent cannot read local paths:
+1. Put the bundle in a folder the agent can read.
+2. Ask the agent to read the skill and its linked references.
 
 ```text
 Read ./agentic-swe-playbook/swe/SKILL.md and its linked references.
-Follow that workflow for the task below. Ask if any required file
-or execution capability is unavailable.
+Follow that workflow for the task below.
+If a necessary file or tool is unavailable, ask me for it.
 ```
 
-For scans and goals, also provide `swe-scan` and, for goals, `swe-goal`. Manual loading does not add file editing, command execution, persistence, or background execution to an agent that lacks those capabilities.
+- For a scan, also supply `swe-scan` and its references.
+- For a goal, also supply `swe-scan`, its references, and `swe-goal`.
+- Manual loading does not add tools, file access, persistence, or background execution to your agent.
 
-## Usage
+## Examples
 
-Use your host's skill picker or supported mention syntax: for example, `$swe` in Codex or `/swe` in Claude Code. The prompts below use plain skill names so they can also accompany manually loaded files. Ask the agent to confirm which workflow it loaded.
+- Use your host's skill picker or mention syntax. Examples include `$swe` in Codex and `/swe` in Claude Code.
+- Ask the agent to identify the skill it loaded.
+- For manual use, supply the files before the task prompt.
 
-### Implement with `swe`
+### Change code
 
 ```text
 Use the swe skill to add cancellation to this import workflow.
-Preserve the current file format. Ask about unresolved requirements;
-you can choose internal names and helper boundaries.
+Preserve the current file format.
+Ask about unresolved requirements.
+You can choose internal names and helper boundaries.
 ```
 
-The skill explores requirements thoroughly, reuses previous answers, and respects choices you delegate. Before code edits, it needs an accepted coding standard and an agreed process for architectural decisions. You choose where these live, including outside the code project. If either is missing, it can inspect and help draft the agreement while implementation waits.
-
-It explains concrete design problems and offers alternatives. If you knowingly accept a tradeoff, it records a scoped exception and proceeds. Documentation addresses users, API consumers, and maintainers in the appropriate places.
-
-### Review with `swe-scan`
+### Review changes
 
 ```text
 Use the swe-scan skill to review my uncommitted changes, including new files.
 Help me define the scoring rubric before assigning scores.
 ```
 
-Every scan agrees its scope, expected behavior, and full rubric with you. It assesses five criteria from **1 to 10**, with higher scores meaning better results:
-
-- **Code quality:** readability, structure, cohesion, coupling, and standards.
-- **Code verbosity:** unnecessary complexity and repetition, while preserving clarity.
-- **Usability:** friction and bugs in the agreed workflows.
-- **Functionality:** delivery of agreed requirements.
-- **Documentation:** accurate, sufficient, concise information for each audience.
-
-Findings include evidence and locations. Unassessed areas are disclosed. A scan reviews the code; fixes require an expanded task.
-
-### Improve with `swe-goal`
+### Improve a package
 
 ```text
 Use the swe-goal skill to improve this package to 9/10 in all five criteria.
@@ -137,19 +153,20 @@ Use the current agent and at most 10 iterations.
 Agree the scope, rubric, and required evidence with me first.
 ```
 
-The current agent implements and assesses by default. You can request another available agent or harness. Targets and rubrics are yours to define; there is no default target.
+- Scores express an assessment of the agreed scope. They do not prove that the code has no defects.
+- At the iteration limit, the agent reports unmet targets and work it cannot assess.
+- A native goal can remain active when the iteration limit is reached. The agent does not report an incomplete objective as complete.
 
-The workflow uses native goal tools when available. Otherwise, it runs a bounded improvement loop with a persistent progress record in a location you agree on. It does not require Codex or a particular goal API. Continuation and background execution depend on your host's capabilities.
+## For maintainers
 
-An iteration consists of an improvement batch, verification, and reassessment. The baseline scan does not count. The run stops early if every target is met, or stops improvement batches at the limit and reports remaining gaps. Interrupted runs retain their iteration count. An unmet target is not reported as success; when native tools are used, a native goal may remain active when the iteration limit is exhausted.
+- Edit the skill folders in this repository.
+- Keep relative links intact.
+- Use portable `name` and `description` frontmatter.
+- Keep vendor-specific metadata optional.
+- Put consumer setup and usage here. Put agent instructions in the skill files and their references.
+- To assess packaging, use the [Agent Skills specification](https://agentskills.io/specification) and its [reference validator](https://github.com/agentskills/agentskills/tree/main/skills-ref).
 
-Committing, pushing, publishing, and expanding scope still require your authorization. Scores are evidence-based assessments of the agreed scope, not guarantees that no defects exist.
-
-## Maintaining the playbook
-
-Edit the skill folders in this repository and keep their relative links intact. Use the portable `name` and `description` frontmatter and keep vendor-specific configuration optional. The `references` folders hold supporting guidance. Consumer installation and usage belong here; each skill's operating rules belong in its `SKILL.md` and references.
-
-Validate each changed skill against the [Agent Skills specification](https://agentskills.io/specification). With its [reference validator](https://github.com/agentskills/agentskills/tree/main/skills-ref) installed:
+With the reference validator installed, run:
 
 ```sh
 skills-ref validate ./swe
@@ -157,8 +174,22 @@ skills-ref validate ./swe-scan
 skills-ref validate ./swe-goal
 ```
 
-Also check linked files and test realistic scenarios with and without native goal tools. Valid Markdown and metadata establish packaging, not good agent behavior or compatibility with every host. Record actual host/version testing before claiming verified support.
+- Test links and workflow scenarios with and without native goal tools.
+- Record the host and version before claiming tested support.
+- Packaging tests alone do not establish agent behavior or compatibility.
+
+<details>
+<summary><strong>Writing notes</strong></summary>
+
+- This README uses STE writing guidance and software terminology. The skills do not depend on STE or its tools.
+- Technical terms retain their software meanings. Examples include *agent*, *skill*, *rubric*, *harness*, *iteration*, and *native goal*.
+- A **rubric** defines how the agent assigns scores. A **harness** supplies tools and controls execution.
+- The README rewrite preserves commands, identifiers, URLs, and the MIT license.
+- Vocabulary was checked against known rulings and high-risk patterns only, not against the official ASD-STE100 Part 2 dictionary. Full compliance requires verification against the official standard.
+- Final approval rests with the human writer.
+
+</details>
 
 ## License
 
-[MIT](LICENSE) © 2026 Aarav Malani.
+- [MIT](LICENSE) © 2026 Aarav Malani.

@@ -1,6 +1,24 @@
 # Documentation and maintainability
 
-## Write for the audience
+## Identify the audience first
+
+Classify documentation as human-facing, AI-facing, or mixed before applying style rules. Human-facing audiences include end users, developers consuming an API, and maintainers reading explanatory documentation. AI-facing material includes agent instructions, skill procedures, harness context, and machine-consumed records.
+
+The human-facing presentation rules below do not apply to AI-facing documentation. In particular, AI-facing documentation has no human-facing brevity, verbosity, reading-level, sentence-length, bullet-list, or visual-format requirement. Use as much detail and structure as the agent or harness needs. Preserve factual accuracy, consistent instructions, and any format or schema that its consumer requires. Do not shorten an AI instruction or remove an operational constraint merely to make it skim like a README.
+
+For mixed audiences, separate or label the sections and apply the human-facing constraints only to the human-facing sections. An API reference intended for developers is human-facing even when agents can also read it.
+
+## Make human-facing documentation skimmable
+
+- Use short, descriptive headings so readers can find the task or feature they need.
+- Present features and explanations as concise bullet points, with one main point per bullet.
+- Use numbered steps when order matters, with one action per step.
+- Use tables for comparisons or mappings that are easier to scan side by side.
+- Start a feature bullet with its user-visible purpose or benefit. Put implementation details in maintainer material.
+- Put copyable commands and examples in labelled code fences. Keep necessary conditions and limitations next to the action they affect.
+- Keep formatting light and accessible. Avoid deep nesting, decorative noise, and long blocks of prose.
+
+## Write human-facing text for its audience
 
 Use simple, precise English without dropping conditions, limitations, or failure behavior. Put the answer first, explain terms when needed, and keep examples runnable and relevant. Keep documentation consistent with the resulting behavior, including removals and migrations.
 
