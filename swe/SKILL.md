@@ -7,6 +7,8 @@ description: Implement or refactor software using agreed engineering standards, 
 
 Work against an agreed contract. Keep this workflow independent of language, repository layout, version-control system, and documentation platform. A folder without version control is a valid project.
 
+Use the host agent's available tools for questions, file access, execution, and verification; no vendor-specific tool or invocation syntax is required. Ask in ordinary chat if there is no question tool. Read linked supporting files explicitly rather than assuming the host loads them. If needed artifacts or capabilities are unavailable, explain the limitation and ask for access or supplied content before dependent work. Optional files under `agents/` are interface metadata, not required workflow instructions.
+
 ## Agree before implementing
 
 Read [project-agreement.md](references/project-agreement.md) for each new user task. Exhaustively resolve material requirements in short rounds of questions. Reuse known answers. The user may explicitly delegate choices or a class of choices; record that discretion and exercise it. Do not invent questions when all relevant answers are already known. Shell commands and test runs are not new user tasks.

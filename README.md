@@ -10,7 +10,9 @@
   <a href="LICENSE">MIT License</a>
 </p>
 
-Three Codex skills for software engineering: implement against agreed standards, review a defined scope, or improve it through a bounded goal. They work across languages and project layouts, with or without version control.
+Three portable [Agent Skills](https://agentskills.io/specification) for software engineering: implement against agreed standards, review a defined scope, or improve it through a bounded goal. They work across languages and project layouts, with or without version control.
+
+The core workflows are Markdown instructions. They use the host agent's available tools and can also be loaded manually. Native goal mode is optional.
 
 ## The skills
 
@@ -18,25 +20,13 @@ Three Codex skills for software engineering: implement against agreed standards,
 | --- | --- |
 | [`swe`](swe/SKILL.md) | Clarify requirements, challenge harmful tradeoffs, and implement with consistent standards and useful documentation. |
 | [`swe-scan`](swe-scan/SKILL.md) | Review a project, folder, branch, or set of changes against a rubric you agree on. |
-| [`swe-goal`](swe-goal/SKILL.md) | Use native goal mode to improve the scope toward your targets, with up to **10 iterations** by default. |
+| [`swe-goal`](swe-goal/SKILL.md) | Improve toward your targets using native goals or a bounded loop, with up to **10 iterations** by default. |
 
 Install all three together: the scan and goal workflows share guidance from `swe`.
 
 ## Installation
 
-### Through Codex
-
-Ask Codex:
-
-```text
-Use $skill-installer to install swe, swe-scan, and swe-goal from
-AaravMalani/agentic-swe-playbook. Their repository paths are
-swe, swe-scan, and swe-goal.
-```
-
-The skills are available on your next turn after installation. If a destination already exists, the installer stops; back up your existing copy before choosing to replace it.
-
-### By hand
+### Choose your agent
 
 Download this repository, or clone it:
 
@@ -44,12 +34,23 @@ Download this repository, or clone it:
 git clone https://github.com/AaravMalani/agentic-swe-playbook.git
 ```
 
-Copy the complete `swe`, `swe-scan`, and `swe-goal` folders into your Codex skills directory, keeping them side by side. Include their `references` and `agents` folders.
+Copy the complete `swe`, `swe-scan`, and `swe-goal` folders into a supported skills directory, keeping them side by side. Include their supporting files. Back up existing copies before replacing them.
 
-The destination is `$CODEX_HOME/skills` if configured. Otherwise, use `~/.codex/skills` on macOS/Linux or `%USERPROFILE%\.codex\skills` on Windows:
+| Agent | In a project | For your user account | Setup guide |
+| --- | --- | --- | --- |
+| Codex | `.agents/skills/` | `~/.agents/skills/` | [Documentation](https://developers.openai.com/codex/skills/) |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` | [Documentation](https://code.claude.com/docs/en/skills) |
+| Cursor / Grok Build | `.cursor/skills/` | `~/.cursor/skills/` | [Documentation](https://cursor.com/docs/context/skills) |
+| Gemini CLI | `.gemini/skills/` | `~/.gemini/skills/` | [Documentation](https://geminicli.com/docs/cli/skills/) |
+| OpenCode | `.opencode/skills/` | `~/.config/opencode/skills/` | [Documentation](https://opencode.ai/docs/skills/) |
+| GitHub Copilot | `.github/skills/` | `~/.copilot/skills/` | [Documentation](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) |
+
+These are documented discovery locations, not a claim that this bundle has been tested in every agent. Support can vary by version, host, and organization settings; use the linked guide for your setup. Several hosts also support `.agents/skills/` as a shared location. On Windows, `~` means your user home, such as `%USERPROFILE%`.
+
+For example, a shared project installation can look like this:
 
 ```text
-skills/
+.agents/skills/
 ├── swe/
 │   ├── SKILL.md
 │   ├── agents/
@@ -63,14 +64,28 @@ skills/
     └── agents/
 ```
 
-`swe-goal` needs native goal tools in the active environment. If those or a requested harness are unavailable, it asks before substituting another workflow.
+The `agents/openai.yaml` files are optional Codex interface metadata. Other hosts can ignore or omit them; the workflows do not depend on them. Reload the skill list or start a fresh session if your host does not discover the new folders automatically.
+
+### Without a skill loader
+
+Keep the bundle in an accessible folder and ask your agent to read the relevant `SKILL.md` and the supporting files it references. Supply those files as attachments if the agent cannot read local paths:
+
+```text
+Read ./agentic-swe-playbook/swe/SKILL.md and its linked references.
+Follow that workflow for the task below. Ask if any required file
+or execution capability is unavailable.
+```
+
+For scans and goals, also provide `swe-scan` and, for goals, `swe-goal`. Manual loading does not add file editing, command execution, persistence, or background execution to an agent that lacks those capabilities.
 
 ## Usage
+
+Use your host's skill picker or supported mention syntax: for example, `$swe` in Codex or `/swe` in Claude Code. The prompts below use plain skill names so they can also accompany manually loaded files. Ask the agent to confirm which workflow it loaded.
 
 ### Implement with `swe`
 
 ```text
-Use $swe to add cancellation to this import workflow.
+Use the swe skill to add cancellation to this import workflow.
 Preserve the current file format. Ask about unresolved requirements;
 you can choose internal names and helper boundaries.
 ```
@@ -82,7 +97,7 @@ It explains concrete design problems and offers alternatives. If you knowingly a
 ### Review with `swe-scan`
 
 ```text
-Use $swe-scan to review my uncommitted changes, including new files.
+Use the swe-scan skill to review my uncommitted changes, including new files.
 Help me define the scoring rubric before assigning scores.
 ```
 
@@ -99,28 +114,32 @@ Findings include evidence and locations. Unassessed areas are disclosed. A scan 
 ### Improve with `swe-goal`
 
 ```text
-Use $swe-goal to improve this package to 9/10 in all five criteria.
+Use the swe-goal skill to improve this package to 9/10 in all five criteria.
 Use the current agent and at most 10 iterations.
 Agree the scope, rubric, and required evidence with me first.
 ```
 
 The current agent implements and assesses by default. You can request another available agent or harness. Targets and rubrics are yours to define; there is no default target.
 
-An iteration consists of an improvement batch, verification, and reassessment. The baseline scan does not count. The run stops early if every target is met, or stops improvement batches at the limit and reports remaining gaps. An unmet target is not reported as success; the native goal may remain active when the iteration limit is exhausted.
+The workflow uses native goal tools when available. Otherwise, it runs a bounded improvement loop with a persistent progress record in a location you agree on. It does not require Codex or a particular goal API. Continuation and background execution depend on your host's capabilities.
+
+An iteration consists of an improvement batch, verification, and reassessment. The baseline scan does not count. The run stops early if every target is met, or stops improvement batches at the limit and reports remaining gaps. Interrupted runs retain their iteration count. An unmet target is not reported as success; when native tools are used, a native goal may remain active when the iteration limit is exhausted.
 
 Committing, pushing, publishing, and expanding scope still require your authorization. Scores are evidence-based assessments of the agreed scope, not guarantees that no defects exist.
 
 ## Maintaining the playbook
 
-Edit the skill folders in this repository and keep their relative links intact. The `agents` folders provide Codex interface metadata; the `references` folders hold supporting guidance. Consumer installation and usage belong here; each skill's operating rules belong in its `SKILL.md` and references.
+Edit the skill folders in this repository and keep their relative links intact. Use the portable `name` and `description` frontmatter and keep vendor-specific configuration optional. The `references` folders hold supporting guidance. Consumer installation and usage belong here; each skill's operating rules belong in its `SKILL.md` and references.
 
-Validate each changed skill with Codex's bundled validator, for example:
+Validate each changed skill against the [Agent Skills specification](https://agentskills.io/specification). With its [reference validator](https://github.com/agentskills/agentskills/tree/main/skills-ref) installed:
 
 ```sh
-python ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py ./swe
+skills-ref validate ./swe
+skills-ref validate ./swe-scan
+skills-ref validate ./swe-goal
 ```
 
-Adjust the validator path if you use a custom Codex home. Repeat for `swe-scan` and `swe-goal`. For workflow changes, also test realistic scenarios: valid Markdown and metadata alone do not establish good agent behavior.
+Also check linked files and test realistic scenarios with and without native goal tools. Valid Markdown and metadata establish packaging, not good agent behavior or compatibility with every host. Record actual host/version testing before claiming verified support.
 
 ## License
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "SWE Goal"
   short_description: "Improve toward agreed scores in bounded iterations"
-  default_prompt: "Use $swe-goal to agree targets and improve this scope with native goal mode."
+  default_prompt: "Use $swe-goal to agree targets and improve this scope in at most 10 iterations."

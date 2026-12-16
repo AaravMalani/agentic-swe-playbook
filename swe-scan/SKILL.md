@@ -9,6 +9,8 @@ description: Review a user-selected software scope against an agreed 1-10 rubric
 
 Read the sibling [swe skill](../swe/SKILL.md) and its project-agreement reference. Reuse known answers and exhaustively clarify unresolved requirements, allowing explicit delegation. This bundle requires swe alongside swe-scan; if it is missing, report the missing dependency rather than inventing its instructions.
 
+Resolve sibling skills through the host's skill registry or the relative paths in this bundle, then read their required references. A hyperlink is not proof that its target was loaded. For manual use, the user can provide the bundle's files directly. No particular vendor's skill loader or review tool is required.
+
 Agree the exact scope and comparison. Examples include an entire project, selected folders, a branch, uncommitted work, or changes against a named baseline. Ask what terms such as "current changes" include when ambiguous. Establish the applicable standards, decision process, expected behavior, and documentation audiences. Let the user choose where these live.
 
 Inspect only as needed to understand dependencies and affected behavior. In a version-control system, resolve references to concrete revisions and distinguish working, staged, and untracked content where supported. Without one, use the agreed files or snapshots. Report missing comparison material. Never assume a default branch, repository provider, language, or version-control tool.
