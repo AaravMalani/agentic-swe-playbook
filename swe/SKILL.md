@@ -13,6 +13,8 @@ Use the host agent's available tools for questions, file access, execution, and 
 
 Read [project-agreement.md](references/project-agreement.md) for each new user task. Exhaustively resolve material requirements in short rounds of questions. Reuse known answers. The user may explicitly delegate choices or a class of choices; record that discretion and exercise it. Do not invent questions when all relevant answers are already known. Shell commands and test runs are not new user tasks.
 
+If the project's version-control setup is unknown or absent, follow [version-control.md](references/version-control.md). Establish existing coverage first; recommend adoption only when absent. Offer installed CLI tools and guided setup, and give the team's existing preference priority. Reuse a prior choice or decline; lack of version control is not an implementation gate.
+
 Before code edits, identify an accepted coding standard covering the affected scope and an agreed process for architectural decisions. These may live outside the code project. Ask the user where authoritative material lives; follow verified project links without assuming a filename, platform, or Git repository. Explain which standard applies.
 
 **If the standard or decision process is missing, inaccessible, contradictory, or materially unclear, inspect and gather requirements, but block dependent code edits.** Help draft the missing agreement in a user-chosen place. A proposed draft is not accepted merely because the agent wrote it. Existing accepted guidance need not be approved again. Ask about unresolved rules, record the answer concisely, then proceed when the applicable agreement is settled. Allow independent work whose requirements are settled.

@@ -13,6 +13,8 @@ Resolve sibling skills through the host's skill registry or the relative paths i
 
 Agree the exact scope and comparison. Examples include an entire project, selected folders, a branch, uncommitted work, or changes against a named baseline. Ask what terms such as "current changes" include when ambiguous. Establish the applicable standards, decision process, expected behavior, and documentation audiences. Let the user choose where these live.
 
+If version-control use is unknown or absent, apply swe's [version-control workflow](../swe/references/version-control.md). Establish existing coverage before offering adoption. Offer installed CLI choices and guided setup with the team's preference first, reusing prior answers. Keep the scan read-only unless the user expands its scope; declining version control does not prevent a file-based scan.
+
 Inspect only as needed to understand dependencies and affected behavior. In a version-control system, resolve references to concrete revisions and distinguish working, staged, and untracked content where supported. Without one, use the agreed files or snapshots. Report missing comparison material. Never assume a default branch, repository provider, language, or version-control tool.
 
 Read [rubric-and-report.md](references/rubric-and-report.md). **The user defines or explicitly accepts the full rubric for every independently requested scan.** Ask for the five criteria's scoring anchors, evidence expectations, and any caps or aggregation. Help draft a proposal if asked or if the user delegates drafting; obtain agreement before issuing scores. An earlier rubric is a candidate to confirm, not a silent default. Do not invent numbers while waiting.

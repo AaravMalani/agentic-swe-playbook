@@ -22,6 +22,8 @@ Resolve the following before implementation, reusing known answers and accepting
 
 An existing accepted project standard and decision process can be reused. Otherwise follow swe's bootstrap process and block dependent code changes until agreement. For this run, have the user define or accept the full scan rubric; do not silently inherit one from a different run.
 
+If version-control use is unknown or absent, follow swe's [version-control workflow](../swe/references/version-control.md) during the project agreement. Establish existing coverage before offering adoption. Give the team's preference priority and offer installed CLI choices, guided setup, or continuation without it. Reuse that decision across iterations; native goals and a persistent run record do not require a repository.
+
 ## Choose the execution mode
 
 Explicit invocation of this skill to run an improvement goal is a goal request. Ordinary use of swe or swe-scan is not. After clarifying the objective, choose and disclose the supported mode:

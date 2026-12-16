@@ -21,6 +21,7 @@ skills-ref validate ./swe-goal
 ```
 
 - Test links and workflow scenarios with and without native goal tools.
+- Test version-control discovery with an existing repository, a missing client, a team preference, and a user who declines adoption.
 - Record the host and version before claiming tested support.
 - Packaging tests alone do not establish agent behavior or compatibility.
 

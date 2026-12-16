@@ -22,6 +22,7 @@ Cover every material area below, skipping questions already answered, explicitly
 
 - **Outcome:** problem, intended users, success cases, failure cases, and concrete acceptance criteria.
 - **Scope:** affected artifacts, excluded work, existing behavior to preserve, compatibility, migration, and rollout expectations where relevant.
+- **Version control:** existing working copy and team preference, detected CLI tools, adoption choice if absent, and any requested setup assistance. Follow the version-control reference linked from swe; reuse known answers and keep adoption optional.
 - **Contracts and state:** input/output shapes, ownership, persistence, invalid or missing data, error behavior, recovery, lifecycle transitions, concurrency, and external dependencies.
 - **Quality constraints:** relevant security/privacy, accessibility/usability, performance, reliability, maintainability, and deployment constraints.
 - **Standards:** authoritative location, coverage, ambiguous conventions, and how accepted clarifications become concise rules.

@@ -50,6 +50,15 @@
 - **Your choice of agent.** The current agent edits and assesses by default. You can choose another available agent or harness.
 - **Your approval still applies.** A goal does not grant permission to commit, push, publish, merge, or expand the scope.
 
+## Version control
+
+- If a project has no version control, all three skills recommend it and ask whether you want to use it.
+- The recommendation explains how recorded history helps you compare changes, recover earlier versions, and coordinate shared work.
+- The agent offers detected CLI tools, such as Git, SVN, Mercurial, or Fossil. Your team's existing preference takes priority.
+- **Help me choose** includes tool selection and setup assistance. You can also install another tool or continue without version control.
+- The agent reuses your project's previous choice. It does not ask again on every task or iteration.
+- Before the first commit or equivalent server operation, the agent shows the proposed files and asks for your approval.
+
 ## Installation
 
 ### With `npx skills`
