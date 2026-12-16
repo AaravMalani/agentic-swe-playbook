@@ -1,0 +1,4 @@
+interface:
+  display_name: "SWE Scan"
+  short_description: "Review a scope with five agreed quality scores"
+  default_prompt: "Use $swe-scan to agree the scope and rubric, then assess all five criteria."

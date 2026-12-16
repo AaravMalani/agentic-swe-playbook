@@ -1,0 +1,4 @@
+interface:
+  display_name: "Software Engineering"
+  short_description: "Build against agreed engineering standards"
+  default_prompt: "Use $swe to clarify this task and implement it against the project standard."
