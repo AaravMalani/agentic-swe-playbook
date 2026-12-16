@@ -26,7 +26,25 @@ Install all three together: the scan and goal workflows share guidance from `swe
 
 ## Installation
 
-### Choose your agent
+### Install with `npx skills`
+
+With Node.js and npm installed, use the [Skills CLI](https://github.com/vercel-labs/skills):
+
+```sh
+npx skills add AaravMalani/agentic-swe-playbook --skill swe swe-scan swe-goal
+```
+
+The CLI prompts you to choose agents and installs into the current project by default. Add `-g` for a user-wide installation, or `--agent claude-code` (for example) to select an agent explicitly. Keep all three skills installed together.
+
+Preview the available skills without installing them:
+
+```sh
+npx skills add AaravMalani/agentic-swe-playbook --list
+```
+
+From a local clone, replace `AaravMalani/agentic-swe-playbook` with `.`. If you prefer to copy the files yourself, use the locations below.
+
+### Manual installation
 
 Download this repository, or clone it:
 
